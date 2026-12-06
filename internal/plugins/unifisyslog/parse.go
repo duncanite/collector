@@ -80,7 +80,7 @@ func Parse(datagram []byte, sender string, received time.Time, location *time.Lo
 	text := printable(strings.TrimRight(string(datagram), " \t\r\n"))
 
 	line := record{
-		Record:   plugin.Record{Time: received, Body: text, Stream: []string{peer}},
+		Time: received, Body: text, Stream: []string{peer},
 		received: received,
 	}
 	line.add(peer, sender)
