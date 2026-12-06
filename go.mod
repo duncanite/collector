@@ -1,6 +1,6 @@
 module github.com/duncanite/collector
 
-go 1.26.0
+go 1.27.0
 
 require (
 	github.com/duncanite/go-arris v0.0.0-20261206030046-d528461a8e88
