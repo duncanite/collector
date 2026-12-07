@@ -1,7 +1,7 @@
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/duncanite/go-arris v0.0.0-20261206030046-d528461a8e88 h1:QgOPhK2fAgfAXi4dII/viv+Y81JIn1E5ElspBxC1ZCU=
-github.com/duncanite/go-arris v0.0.0-20261206030046-d528461a8e88/go.mod h1:ulPcmbii5+30JLAsj53SmiNPG+qXs6xGtDz3XiHYN7g=
+github.com/duncanite/go-arris v0.0.0-20261206181746-d8f91c77e59e h1:0mDdPRWgLRG4+t0HyM0tU9VbRo1HkbijGfMEbJGG8+U=
+github.com/duncanite/go-arris v0.0.0-20261206181746-d8f91c77e59e/go.mod h1:wqk03SKLFL13a/JGLr8wfl1Vcso2yjKD9UXHfqSuRP0=
 github.com/duncanite/go-unifi v0.1.1-0.20261206181814-6f72e1973c69 h1:QkUCN9wDSNlWSUV9+xgJHgNPL+pK+6Qf8WYLiW8BYiM=
 github.com/duncanite/go-unifi v0.1.1-0.20261206181814-6f72e1973c69/go.mod h1:UHphn4DWLo58ZQAXKkbiShTkudszkg6oeqMyypZ5LbI=
 github.com/forkcloser/blake3 v1.1.0 h1:E0tWTfoLiGurJrwvBcrrkiy1iAE80SX4WHx0BSyUOR8=
