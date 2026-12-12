@@ -54,6 +54,7 @@ func newRelay(client *http.Client, base, path string) (*Relay, error) {
 	own := *client
 	own.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 
+	// #nosec G125 -- path is one of this package's two routes, written above, and never a caller's.
 	return &Relay{client: &own, endpoint: parsed.JoinPath(path).String()}, nil
 }
 
