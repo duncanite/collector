@@ -1,0 +1,15 @@
+description: "A small telemetry collector for a home network: plugins that receive or poll logs and metrics (Arris modem, IPFIX flows, OTLP, UniFi, syslog) and hand them straight to the stores"
+topics:
+  - go
+  - golang
+  - home-network
+  - ipfix
+  - logs
+  - metrics
+  - netflow
+  - observability
+  - otlp
+  - syslog
+  - telemetry
+  - unifi
+  - victoriametrics
