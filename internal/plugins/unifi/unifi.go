@@ -104,7 +104,7 @@ func (p *Plugin) Run(ctx context.Context, out plugin.Output) error {
 		return fmt.Errorf("--unifi.host: %w", err)
 	}
 
-	httpClient, err := console.HTTPClient(p.fingerprint, false, timeout)
+	httpClient, err := console.HTTPClient(origin, p.fingerprint, timeout)
 	if err != nil {
 		return fmt.Errorf("--unifi.fingerprint: %w", err)
 	}

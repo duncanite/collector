@@ -78,12 +78,12 @@ golangci:
       depguard:
         rules:
           main:
-            # The house's application toolkit and file primitives, and the
-            # device libraries the plugins wrap. Everything else stays the
-            # baseline's $gostd.
+            # The house's application toolkit, the shared transport the
+            # stores are written through, and the device libraries the
+            # plugins wrap. Everything else stays the baseline's $gostd.
             allow:
               - github.com/mycophonic/primordium
-              - github.com/forkcloser/xos
+              - go.farcloser.world/xhttp
               - github.com/duncanite/go-arris
               - github.com/duncanite/go-unifi
 commands:

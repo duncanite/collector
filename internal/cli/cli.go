@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mycophonic/primordium/network"
+	"go.farcloser.world/xhttp"
 
 	"github.com/duncanite/collector/internal/plugin"
 	"github.com/duncanite/collector/internal/victoria"
@@ -103,6 +103,14 @@ func Run(ctx context.Context, args []string, stderr io.Writer, plugins ...plugin
 	return ExitOK
 }
 
+// storeClient is the one client every store is written through.
+func storeClient() *http.Client {
+	client := xhttp.NewClient(xhttp.Config{TLS: xhttp.AnyHybrid, Certificates: xhttp.AnyKeys, Cleartext: true})
+	client.Timeout = storeTimeout
+
+	return client
+}
+
 // outputs is the stores a deployment named; one it did not name is nil,
 // and a plugin that needs it refuses to run.
 type outputs struct {
@@ -115,12 +123,16 @@ type outputs struct {
 	names *plugin.Names
 }
 
-// stores opens the stores whose addresses are given.
+// stores opens the stores whose addresses are given, on one client. The
+// stores are the house's own, on its network, and take no TLS so far: the
+// client sends in cleartext. One that is given as https is held to a
+// post-quantum hybrid exchange, as the transport before this one preferred,
+// under the system's roots.
 func stores(metricsURL, logsURL string) (outputs, error) {
 	var (
 		out    = outputs{names: plugin.NewNames()}
 		err    error
-		client = &http.Client{Transport: network.NewTransport(), Timeout: storeTimeout}
+		client = storeClient()
 	)
 
 	if metricsURL != "" {

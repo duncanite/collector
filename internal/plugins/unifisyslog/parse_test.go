@@ -12,7 +12,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/forkcloser/xos"
+	"go.farcloser.world/xos"
 
 	"github.com/duncanite/collector/internal/plugin"
 	"github.com/duncanite/collector/internal/plugins/unifisyslog"

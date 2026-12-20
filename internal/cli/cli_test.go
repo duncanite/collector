@@ -20,8 +20,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/forkcloser/xos"
-	"github.com/mycophonic/primordium/network"
+	"go.farcloser.world/xos"
 
 	"github.com/duncanite/go-arris/sb8200/sb8200test"
 	"github.com/duncanite/go-unifi/console/consoletest"
@@ -39,14 +38,6 @@ const patience = 30 * time.Second
 
 //nolint:gochecknoglobals // the one flag of the test binary
 var update = flag.Bool("update", false, "rewrite the golden files from what the collector writes")
-
-// TestMain installs the process default transport app.Main installs, so
-// the tests run against the same transport the binary does.
-func TestMain(m *testing.M) {
-	network.SetDefaults()
-
-	m.Run()
-}
 
 // write is one request a store received.
 type write struct {

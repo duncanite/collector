@@ -3,18 +3,21 @@ module github.com/duncanite/collector
 go 1.27.0
 
 require (
-	github.com/duncanite/go-arris v0.0.0-20261219210404-e56749e60556
-	github.com/duncanite/go-unifi v0.1.1-0.20261219205739-4cea71955c94
-	github.com/forkcloser/xos v0.1.2
-	github.com/mycophonic/primordium v0.15.1
+	github.com/duncanite/go-arris v0.0.0-20261221073743-f0c7d65a85c6
+	github.com/duncanite/go-unifi v0.1.1-0.20261221095606-a7301437e179
+	github.com/mycophonic/primordium v0.15.2-0.20261221075048-5003922cc334
+	go.farcloser.world/xhttp v0.0.0-20261221080336-547789c1fdb5
+	go.farcloser.world/xos v1.0.0-rc.1.0.20261219211101-e1e11aa9e593
 )
 
 require (
-	github.com/forkcloser/blake3 v1.1.0 // indirect
-	github.com/getsentry/sentry-go v0.50.0 // indirect
+	github.com/getsentry/sentry-go v0.50.1 // indirect
 	github.com/lmittmann/tint v1.2.1 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
-	golang.org/x/crypto v0.61.0 // indirect
+	go.farcloser.world/blake3/v2 v2.0.0-rc.5.0.20261218050432-7e590c781d39 // indirect
+	go.farcloser.world/filesystem v0.0.0-20261221025635-c320308c7e17 // indirect
+	go.farcloser.world/integrity v0.0.0-20261221013456-0a39156ab8e9 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
