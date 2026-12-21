@@ -45,6 +45,11 @@ names. While a store is down, everything meant for it in that time is lost; a de
 names the stores its plugins need with `--metrics-url` and `--logs-url`, and a plugin
 whose store is not named refuses to run.
 
+A store is named by its scheme and host. One named as `http` is written to in the clear.
+One named as `https` must present a certificate the system's roots vouch for and agree to
+a post-quantum hybrid key exchange on TLS 1.3, `X25519MLKEM768` for one; a store that
+does not is refused, and what was meant for it is lost as when it is down.
+
 `unifi-syslog` takes lines over plain UDP, with nothing to say who sent them: whoever
 reaches its port writes into the logs store. What a line can make of its record is
 bounded, and what is not is said here:

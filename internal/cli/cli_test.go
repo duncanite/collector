@@ -4,16 +4,19 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha256"
+	"crypto/tls"
 	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"io"
+	"log/slog"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -351,6 +354,10 @@ func TestWhatADeploymentGetsWrong(t *testing.T) {
 		"no modem address":     {without("--arris.host"), sb8200test.Password, cli.ExitError, "arris: --arris.host is empty"},
 		"a modem address that is a URL": {
 			append(without("--arris.host"), "--arris.host", "http://modem.example"),
+			sb8200test.Password, cli.ExitError, "arris: --arris.host: not a host",
+		},
+		"a modem address no certificate can be pinned to": {
+			append(without("--arris.host"), "--arris.host", "modem.example."),
 			sb8200test.Password, cli.ExitError, "arris: --arris.host: not a host",
 		},
 		"no fingerprint":      {without("--arris.fingerprint"), sb8200test.Password, cli.ExitError, "arris: --arris.fingerprint is empty"},
@@ -1032,6 +1039,10 @@ func TestWhatADeploymentGetsWrongForTheConsole(t *testing.T) {
 			consoletest.APIKey, append(without("--unifi.host"), "--unifi.host", "someone@console.example"),
 			"unifi: --unifi.host: not a host",
 		},
+		"an address no certificate can be pinned to": {
+			consoletest.APIKey, append(without("--unifi.host"), "--unifi.host", "console.example."),
+			"unifi: --unifi.host: not a host",
+		},
 		"no fingerprint": {consoletest.APIKey, without("--unifi.fingerprint"), "unifi: --unifi.fingerprint is empty"},
 		"no key":         {"", whole, "unifi: UNIFI_API_KEY is empty"},
 		"no interval": {
@@ -1365,6 +1376,80 @@ func TestAStoreThatIsGoneIsABadGateway(t *testing.T) {
 	}
 
 	// The collector goes on.
+	if code, stderr := col.stop(t); code != cli.ExitOK {
+		t.Fatalf("exit = %d:\n%s", code, stderr)
+	}
+}
+
+// offer is what a client put in its hello: the key exchanges and the
+// versions of TLS it will take.
+type offer struct {
+	exchanges []tls.CurveID
+	versions  []uint16
+}
+
+// An https store is held to a post-quantum hybrid exchange on TLS 1.3,
+// under the system's roots. The stand-in keeps what the collector offers
+// it: X25519MLKEM768, which a Go server speaks at its defaults, no curve on
+// its own, and no version before 1.3. No root of the system vouches for the
+// stand-in, so nothing is sent to it.
+func TestAnHTTPSStoreIsOfferedHybridExchangesOnTLS13Alone(t *testing.T) {
+	t.Parallel()
+
+	var reached atomic.Int64
+
+	offers := make(chan offer, 1)
+
+	server := httptest.NewUnstartedServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		reached.Add(1)
+	}))
+	server.Config.ErrorLog = slog.NewLogLogger(slog.DiscardHandler, slog.LevelError)
+	server.TLS = &tls.Config{
+		GetConfigForClient: func(hello *tls.ClientHelloInfo) (*tls.Config, error) {
+			select {
+			case offers <- offer{slices.Clone(hello.SupportedCurves), slices.Clone(hello.SupportedVersions)}:
+			default:
+			}
+
+			return nil, nil //nolint:nilnil // the server's own configuration stands
+		},
+	}
+	server.StartTLS()
+	t.Cleanup(server.Close)
+
+	address := listeningTCP(t)
+	col := start(t, "--enable", "otlp", "--metrics-url", server.URL, "--otlp.listen", address)
+
+	said := post(t, http.MethodPost, address, "/v1/metrics", "", "", text("x"))
+	if said.status != http.StatusBadGateway {
+		t.Errorf("answered %d %q", said.status, said.body)
+	}
+
+	select {
+	case got := <-offers:
+		hybrids := []tls.CurveID{tls.X25519MLKEM768, tls.SecP256r1MLKEM768, tls.SecP384r1MLKEM1024}
+
+		if !slices.Contains(got.exchanges, tls.X25519MLKEM768) {
+			t.Errorf("offered %v, without %v", got.exchanges, tls.X25519MLKEM768)
+		}
+
+		for _, exchange := range got.exchanges {
+			if !slices.Contains(hybrids, exchange) {
+				t.Errorf("offered %v, which is no hybrid", exchange)
+			}
+		}
+
+		if !slices.Equal(got.versions, []uint16{tls.VersionTLS13}) {
+			t.Errorf("offered the versions %#x, want TLS 1.3 alone", got.versions)
+		}
+	default:
+		t.Error("the store was never offered a handshake")
+	}
+
+	if got := reached.Load(); got != 0 {
+		t.Errorf("a store no root vouches for was sent %d requests", got)
+	}
+
 	if code, stderr := col.stop(t); code != cli.ExitOK {
 		t.Fatalf("exit = %d:\n%s", code, stderr)
 	}

@@ -29,6 +29,9 @@ func TestAHostIsReachedOverHTTPSAndNothingElseIsAHost(t *testing.T) {
 		"console.example/", "console.example/proxy", "console.example?x=1", "console.example#top",
 		"someone@console.example", "someone:secret@console.example", " console.example", "console.example ",
 		"console.example:port", ":8443", "http:console.example",
+		// Hosts a URL takes and a certificate pin does not.
+		"console.example.", "console.example:", "console.example:0", "console.example:65536",
+		"cons\u00f4le.example", "console..example",
 	} {
 		if got, err := plugin.HTTPS(address); !errors.Is(err, plugin.ErrNotHost) {
 			t.Errorf("HTTPS(%q) = %q, %v; want %v", address, got, err, plugin.ErrNotHost)
