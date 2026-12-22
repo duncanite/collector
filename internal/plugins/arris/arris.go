@@ -137,7 +137,7 @@ func (p *Plugin) poll(ctx context.Context, out plugin.Output, password string) {
 // read logs in, reads the two pages and logs out, whatever the pages
 // gave, so no session of ours is left on the modem.
 func (p *Plugin) read(ctx context.Context, password string, now time.Time) ([]plugin.Sample, error) {
-	client, err := sb8200.HTTPClient(p.fingerprint, false, timeout)
+	client, err := sb8200.HTTPClient(p.origin, p.fingerprint, timeout)
 	if err != nil {
 		return nil, fmt.Errorf("the modem's certificate: %w", err)
 	}
