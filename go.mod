@@ -3,7 +3,7 @@ module github.com/duncanite/collector
 go 1.27.0
 
 require (
-	github.com/duncanite/go-arris v0.0.0-20261221073743-f0c7d65a85c6
+	github.com/duncanite/go-arris v0.0.0-20261221233610-060fe880233e
 	github.com/duncanite/go-unifi v0.1.1-0.20261221095606-a7301437e179
 	github.com/mycophonic/primordium v0.15.2-0.20261221174124-277af6ef230f
 	go.farcloser.world/xhttp v0.0.0-20261221080336-547789c1fdb5
