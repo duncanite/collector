@@ -6,7 +6,7 @@ require (
 	github.com/duncanite/go-arris v0.0.0-20261223110912-863f35976f0c
 	github.com/duncanite/go-unifi v0.1.1-0.20261221224716-7d16414a7eb5
 	github.com/mycophonic/primordium v0.15.2-0.20261223041018-c5954d137335
-	go.farcloser.world/xhttp v0.0.0-20261223070533-e80043457bf7
+	go.farcloser.world/xhttp v0.1.0
 	go.farcloser.world/xos v1.0.0-rc.1.0.20261221044438-49066e2b8be1
 )
 
