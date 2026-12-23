@@ -1,7 +1,7 @@
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/duncanite/go-arris v0.0.0-20261223041230-80196f753823 h1:1LXrDiRmLrPJKSIVSATWj/5Ltzw91PZV1Bfe6mIChiM=
-github.com/duncanite/go-arris v0.0.0-20261223041230-80196f753823/go.mod h1:6a5CdRwIFyPZ39CQsBfvJbqxJhwEQnUXk8sbUt3+rbk=
+github.com/duncanite/go-arris v0.0.0-20261223110912-863f35976f0c h1:O8r1E4DgAiHVXN6www7oZJ14hbdVBSLjBA+htm9blR4=
+github.com/duncanite/go-arris v0.0.0-20261223110912-863f35976f0c/go.mod h1:phyeeYH4Wl3oNQUYd7Dqj7+QFFgNIRIKaLHS++TALuE=
 github.com/duncanite/go-unifi v0.1.1-0.20261221224716-7d16414a7eb5 h1:RVkddJ6o1KaV2GwZjP1VowD3eSEZpWxdIhyJVzHH1iA=
 github.com/duncanite/go-unifi v0.1.1-0.20261221224716-7d16414a7eb5/go.mod h1:gRoVXb0r8OrAOP6lF2IzbRKQeT5mYIWGYuQqUkfDzOs=
 github.com/getsentry/sentry-go v0.50.1 h1:PuPfiBttq/clfGESY13odCzIcXRMOcy3+VIdpxCoulg=
@@ -30,8 +30,8 @@ go.farcloser.world/filesystem v0.0.0-20261221025635-c320308c7e17 h1:iF+8VM4c8OZj
 go.farcloser.world/filesystem v0.0.0-20261221025635-c320308c7e17/go.mod h1:Vp0aB3SmkdVXyOQlYTw4wL7lPsYlUdpjm3peXaYUPD8=
 go.farcloser.world/integrity v0.0.0-20261221013456-0a39156ab8e9 h1:K9XoT9YQyCVlVmuUIn5QHKE+XQWyfqSBDwj32De7UuA=
 go.farcloser.world/integrity v0.0.0-20261221013456-0a39156ab8e9/go.mod h1:uI0z0XgMsTEl9lbUcPwwaLPPWNFXcwIdEkFvgYM9gZc=
-go.farcloser.world/xhttp v0.0.0-20261223013743-af09ead96bf5 h1:6CUQx75gsuw8oMq4MYSFaClc6HRP2Ugw++eE6SVIRuI=
-go.farcloser.world/xhttp v0.0.0-20261223013743-af09ead96bf5/go.mod h1:b0IIgQsL8bq0nyHIsTdBggt1Zfie4cf700XwB2/lcDk=
+go.farcloser.world/xhttp v0.0.0-20261223070533-e80043457bf7 h1:SvSw8fp5uO0kA3/BKHjW3A4AI5CuUKrBhLzn6E7QaCc=
+go.farcloser.world/xhttp v0.0.0-20261223070533-e80043457bf7/go.mod h1:b0IIgQsL8bq0nyHIsTdBggt1Zfie4cf700XwB2/lcDk=
 go.farcloser.world/xos v1.0.0-rc.1.0.20261221044438-49066e2b8be1 h1:a1f3ZV8OHUoJprGRBmWivZmRZwd7KkufeFE/xhxvSwA=
 go.farcloser.world/xos v1.0.0-rc.1.0.20261221044438-49066e2b8be1/go.mod h1:CH9tTFShDzeq7K91bYqsfW48+ntwInBbFcEJuBPWyBI=
 go.uber.org/goleak v1.3.0 h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=
