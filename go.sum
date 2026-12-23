@@ -1,7 +1,7 @@
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/duncanite/go-arris v0.0.0-20261221233610-060fe880233e h1:Z7UMAd/6kL+/MpwTVvs5jUy+huprXOyEj/Ja+CBEN7s=
-github.com/duncanite/go-arris v0.0.0-20261221233610-060fe880233e/go.mod h1:pZlqQHqFUBvorA0rKmiIsBtKf2wEbdVRL2N1uI5D4f8=
+github.com/duncanite/go-arris v0.0.0-20261223041230-80196f753823 h1:1LXrDiRmLrPJKSIVSATWj/5Ltzw91PZV1Bfe6mIChiM=
+github.com/duncanite/go-arris v0.0.0-20261223041230-80196f753823/go.mod h1:6a5CdRwIFyPZ39CQsBfvJbqxJhwEQnUXk8sbUt3+rbk=
 github.com/duncanite/go-unifi v0.1.1-0.20261221224716-7d16414a7eb5 h1:RVkddJ6o1KaV2GwZjP1VowD3eSEZpWxdIhyJVzHH1iA=
 github.com/duncanite/go-unifi v0.1.1-0.20261221224716-7d16414a7eb5/go.mod h1:gRoVXb0r8OrAOP6lF2IzbRKQeT5mYIWGYuQqUkfDzOs=
 github.com/getsentry/sentry-go v0.50.1 h1:PuPfiBttq/clfGESY13odCzIcXRMOcy3+VIdpxCoulg=
