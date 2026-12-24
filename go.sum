@@ -2,8 +2,8 @@ github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/duncanite/go-arris v0.0.0-20261224141617-702f5daddf35 h1:qwconxB16Ms8i9/SZLHP60q0iwuSx7ZIY9X2Z19wEYA=
 github.com/duncanite/go-arris v0.0.0-20261224141617-702f5daddf35/go.mod h1:JWyumz5pKJf/Ye5x44lQTouDaLlffsZVc10V6wkM9fI=
-github.com/duncanite/go-unifi v0.1.1-0.20261224094442-ce5109914e9c h1:16URfzoRwKX+7QeeLQ931AizvbK4XVpZ+vF47yms2ys=
-github.com/duncanite/go-unifi v0.1.1-0.20261224094442-ce5109914e9c/go.mod h1:PCdpmRBeTWmAvroSBTNgln+nsV8XBlpYsCDCi5KucTk=
+github.com/duncanite/go-unifi v0.1.1-0.20261224170316-9bb36c38e153 h1:STjZ+1cb0aLDiWop9ao8wktFUpFK18QLB9sMNDFWyko=
+github.com/duncanite/go-unifi v0.1.1-0.20261224170316-9bb36c38e153/go.mod h1:UfCmQxNnR8fxlApA3HzkvyKpl5ko2TbXY/WRri4hKVY=
 github.com/getsentry/sentry-go v0.50.1 h1:PuPfiBttq/clfGESY13odCzIcXRMOcy3+VIdpxCoulg=
 github.com/getsentry/sentry-go v0.50.1/go.mod h1:2v8sse8z+We+lVdchGIL0TG/4q/nwsud0EWpvikO5LA=
 github.com/go-errors/errors v1.4.2 h1:J6MZopCL4uSllY1OfXM374weqZFFItUbrImctkmUxIA=
@@ -26,8 +26,8 @@ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 go.farcloser.world/blake3/v2 v2.0.0-rc.6 h1:jAEGcMSq0jhtgEcLbWYptlzm/4yD02tsFKTTVjenXeM=
 go.farcloser.world/blake3/v2 v2.0.0-rc.6/go.mod h1:2vtrGI/Dns7OKvS817kn7ZEwUbHVpnTE0zDNGRyZtKU=
-go.farcloser.world/filesystem v0.0.0-20261223080325-26492b042f76 h1:4HKeppZxtYLAZkRUkr48B6YFk4ePchCOUiTLQ8yKeC0=
-go.farcloser.world/filesystem v0.0.0-20261223080325-26492b042f76/go.mod h1:Vp0aB3SmkdVXyOQlYTw4wL7lPsYlUdpjm3peXaYUPD8=
+go.farcloser.world/filesystem v0.1.0 h1:ZoG7Z6DYrd+8Mgcyrtet/7JT19x1511sgwJUnJ4DpLI=
+go.farcloser.world/filesystem v0.1.0/go.mod h1:15rVO8DumlyxFZ/Ui+QPokvfZYmRcFiI+zNyX6pvWwU=
 go.farcloser.world/integrity v0.0.0-20261224034955-cfd728c73e9e h1:yl7Ec0utd/X7MZQxKyIwcZjDwfQsXiNGPsF3q3INaHM=
 go.farcloser.world/integrity v0.0.0-20261224034955-cfd728c73e9e/go.mod h1:hwY1PRCdATliXg5VZcOhWAGMKYuhLF/EReWL4K0FTuE=
 go.farcloser.world/xhttp v0.1.0 h1:qEFRFbk/RVsUBxi0oXsLgl8DazWQH0wdnuF8LWjQdRE=
