@@ -37,6 +37,10 @@ A credential comes from the environment, never from a flag. A plugin that is ena
 misconfigured stops the collector at its start; a source that does not answer does not: the
 `arris` plugin writes `arris_up 0` for that read and tries again at the next interval.
 
+A plugin that listens (`ipfix`, `otlp`, `unifi-syslog`) says the address it holds in the
+collector's own log, as a `listening` line with the plugin's name, once the port is its
+own. Given port 0, the system picks the port, and that line is where it is told.
+
 Metrics go to VictoriaMetrics' import API in the Prometheus text format, one request per
 read, each sample labelled with its plugin's name as `job`. Logs go to VictoriaLogs' JSON
 lines API, one request per line or per datagram of flows, under OpenTelemetry's names
