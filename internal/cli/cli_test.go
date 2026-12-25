@@ -91,9 +91,14 @@ func newStore(t *testing.T, refuse int) *store {
 			w.WriteHeader(http.StatusNoContent)
 		}
 
-		st.writes <- write{
+		// A write nobody reads waits no longer than its request: a test
+		// that failed ends, and the server's Close with it.
+		select {
+		case st.writes <- write{
 			path: r.URL.Path, query: r.URL.RawQuery, body: string(body),
 			kind: r.Header.Get("Content-Type"), encoding: r.Header.Get("Content-Encoding"),
+		}:
+		case <-r.Context().Done():
 		}
 	}))
 	t.Cleanup(st.server.Close)
@@ -120,7 +125,14 @@ func (st *store) next(t *testing.T) write {
 // test's server may hold by then.
 const anywhere = "127.0.0.1:0"
 
-// boundKey is the key a run's context holds the channel of its address
+// bound is a "listening" line of the collector's log: the plugin that
+// listens, and the address it holds.
+type bound struct {
+	plugin  string
+	address string
+}
+
+// boundKey is the key a run's context holds the channel of its line
 // under.
 type boundKey struct{}
 
@@ -130,19 +142,24 @@ type boundKey struct{}
 type ears struct{ slog.Handler }
 
 func (e ears) Handle(ctx context.Context, record slog.Record) error {
-	if bound, ok := ctx.Value(boundKey{}).(chan string); ok && record.Message == "listening" {
+	if lines, ok := ctx.Value(boundKey{}).(chan bound); ok && record.Message == "listening" {
+		var line bound
+
 		record.Attrs(func(attr slog.Attr) bool {
-			if attr.Key != "address" {
-				return true
+			switch attr.Key {
+			case "plugin":
+				line.plugin = attr.Value.String()
+			case "address":
+				line.address = attr.Value.String()
 			}
 
-			select {
-			case bound <- attr.Value.String():
-			default:
-			}
-
-			return false
+			return true
 		})
+
+		select {
+		case lines <- line:
+		default:
+		}
 	}
 
 	return e.Handler.Handle(ctx, record)
@@ -163,17 +180,17 @@ type collector struct {
 	cancel context.CancelFunc
 	done   chan int
 	stderr *bytes.Buffer
-	// bound is the address the run said it listens on, once it does.
-	bound chan string
+	// bound is the run's "listening" line, once it is logged.
+	bound chan bound
 }
 
 func start(t *testing.T, args ...string) *collector {
 	t.Helper()
 
-	bound := make(chan string, 1)
+	lines := make(chan bound, 1)
 
-	ctx, cancel := context.WithCancel(context.WithValue(t.Context(), boundKey{}, bound))
-	col := &collector{cancel: cancel, done: make(chan int, 1), stderr: &bytes.Buffer{}, bound: bound}
+	ctx, cancel := context.WithCancel(context.WithValue(t.Context(), boundKey{}, lines))
+	col := &collector{cancel: cancel, done: make(chan int, 1), stderr: &bytes.Buffer{}, bound: lines}
 
 	go func() {
 		col.done <- cli.Run(
@@ -211,14 +228,19 @@ func (col *collector) wait(t *testing.T) (code int, stderr string) {
 }
 
 // listening is the address a run started on anywhere holds: the collector
-// says it once the port is its own, so whatever is sent there reaches it
-// and nobody else. A run has one listener here.
-func (col *collector) listening(t *testing.T) string {
+// says it once the port is its own, under the name of the plugin that
+// listens, so whatever is sent there reaches it and nobody else. A run has
+// one listener here.
+func (col *collector) listening(t *testing.T, plugin string) string {
 	t.Helper()
 
 	select {
-	case address := <-col.bound:
-		return address
+	case line := <-col.bound:
+		if line.plugin != plugin {
+			t.Fatalf("the address %q was said by the plugin %q, want %q", line.address, line.plugin, plugin)
+		}
+
+		return line.address
 	case code := <-col.done:
 		t.Fatalf("the collector ended before it listened, exit %d:\n%s", code, col.stderr.String())
 	case <-time.After(patience):
@@ -486,7 +508,7 @@ func TestUniFiSyslogReachesTheLogsStore(t *testing.T) {
 		"--unifi-syslog.listen", anywhere,
 		"--unifi-syslog.location", "America/Los_Angeles",
 	)
-	address := col.listening(t)
+	address := col.listening(t, "unifi-syslog")
 
 	// A line of this minute, stamped as a device in Los Angeles stamps it:
 	// to the second, with no year and no zone.
@@ -552,7 +574,7 @@ func TestALineTheStoreRefusesIsLost(t *testing.T) {
 		"--logs-url", st.server.URL,
 		"--unifi-syslog.listen", anywhere,
 	)
-	address := col.listening(t)
+	address := col.listening(t, "unifi-syslog")
 
 	// The first line the store sees is refused; the collector goes on to
 	// the next and does not send the first again.
@@ -643,7 +665,7 @@ func TestFlowsReachTheLogsStore(t *testing.T) {
 	st := newStore(t, 0)
 
 	col := start(t, "--enable", "ipfix", "--logs-url", st.server.URL, "--ipfix.listen", anywhere)
-	address := col.listening(t)
+	address := col.listening(t, "ipfix")
 
 	sent := time.Now().Truncate(time.Second)
 	got := send(t, st, address, flows())
@@ -822,7 +844,7 @@ func TestAFlowIsNamedByWhatTheConsoleKnows(t *testing.T) {
 
 	col := start(t, append(unifiConsole(t, st),
 		"--enable", "ipfix", "--logs-url", st.server.URL, "--ipfix.listen", anywhere)...)
-	address := col.listening(t)
+	address := col.listening(t, "ipfix")
 
 	// The console's series are written after its names are told.
 	if got := st.next(t); got.path == "/insert/jsonline" {
@@ -863,7 +885,7 @@ func TestAFirewallLineIsNamedByWhatTheConsoleKnows(t *testing.T) {
 
 	col := start(t, append(unifiConsole(t, st),
 		"--enable", "unifi-syslog", "--logs-url", st.server.URL, "--unifi-syslog.listen", anywhere)...)
-	address := col.listening(t)
+	address := col.listening(t, "unifi-syslog")
 
 	// The console's series are written after its names are told.
 	if got := st.next(t); got.path == "/insert/jsonline" {
@@ -926,7 +948,7 @@ func TestAConsoleThatStopsAnsweringLeavesTheNamesItGave(t *testing.T) {
 	col := start(t, append(console,
 		"--unifi.interval", "1s",
 		"--enable", "ipfix", "--logs-url", logs.server.URL, "--ipfix.listen", anywhere)...)
-	address := col.listening(t)
+	address := col.listening(t, "ipfix")
 
 	if got := untimed(t, metrics.next(t).body); !strings.Contains(got, "unifi_up{job=\"unifi\"} 1\n") {
 		t.Fatalf("the first read was written:\n%s", got)
@@ -1258,7 +1280,7 @@ func TestOTLPIsPassedOnToTheStoreForItsSignal(t *testing.T) {
 		"--logs-url", logs.server.URL,
 		"--otlp.listen", anywhere,
 	)
-	address := col.listening(t)
+	address := col.listening(t, "otlp")
 
 	// Not OTLP at all: the collector does not read what it passes on.
 	const payload = "\x0a\x00not a protobuf\xff\x00, and passed on all the same"
@@ -1305,7 +1327,7 @@ func TestWhatAStoreAnswersIsWhatTheSenderHears(t *testing.T) {
 	st := newStore(t, 1)
 
 	col := start(t, "--enable", "otlp", "--metrics-url", st.server.URL, "--otlp.listen", anywhere)
-	address := col.listening(t)
+	address := col.listening(t, "otlp")
 
 	said := post(t, http.MethodPost, address, "/v1/metrics", "application/json", "", text("{}"))
 	if said.status != http.StatusInternalServerError || !strings.Contains(said.body, "no room") {
@@ -1340,7 +1362,7 @@ func TestWhatTheOTLPPortDoesNotTake(t *testing.T) {
 
 	// A deployment with a metrics store and no logs store.
 	col := start(t, "--enable", "otlp", "--metrics-url", st.server.URL, "--otlp.listen", anywhere)
-	address := col.listening(t)
+	address := col.listening(t, "otlp")
 
 	// Larger than is passed on, with its length said and without.
 	const large = 17 << 20
@@ -1417,7 +1439,7 @@ func TestAStoreThatIsGoneIsABadGateway(t *testing.T) {
 	t.Parallel()
 
 	col := start(t, "--enable", "otlp", "--metrics-url", gone(t), "--otlp.listen", anywhere)
-	address := col.listening(t)
+	address := col.listening(t, "otlp")
 
 	said := post(t, http.MethodPost, address, "/v1/metrics", "", "", text("x"))
 	if said.status != http.StatusBadGateway {
@@ -1467,7 +1489,7 @@ func TestAnHTTPSStoreIsOfferedHybridExchangesOnTLS13Alone(t *testing.T) {
 	t.Cleanup(server.Close)
 
 	col := start(t, "--enable", "otlp", "--metrics-url", server.URL, "--otlp.listen", anywhere)
-	address := col.listening(t)
+	address := col.listening(t, "otlp")
 
 	said := post(t, http.MethodPost, address, "/v1/metrics", "", "", text("x"))
 	if said.status != http.StatusBadGateway {
@@ -1525,7 +1547,7 @@ func TestABodyThatSaysItIsTooLargeNeverReachesTheStore(t *testing.T) {
 
 	st, reached := answering(t, func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusNoContent) })
 	col := start(t, "--enable", "otlp", "--metrics-url", st.URL, "--otlp.listen", anywhere)
-	address := col.listening(t)
+	address := col.listening(t, "otlp")
 
 	const large = 17 << 20
 
@@ -1557,7 +1579,7 @@ func TestAStoresAnswerIsPassedBackCutShort(t *testing.T) {
 		_, _ = w.Write(bytes.Repeat([]byte("no"), long/2))
 	})
 	col := start(t, "--enable", "otlp", "--logs-url", st.URL, "--otlp.listen", anywhere)
-	address := col.listening(t)
+	address := col.listening(t, "otlp")
 
 	said := post(t, http.MethodPost, address, "/v1/logs", "", "", text("x"))
 	if said.status != http.StatusBadRequest || len(said.body) != bound {
@@ -1584,7 +1606,7 @@ func TestARedirectOfTheStoresIsNotFollowed(t *testing.T) {
 			http.Redirect(w, r, elsewhere.URL+"/secret", status)
 		})
 		col := start(t, "--enable", "otlp", "--metrics-url", st.URL, "--otlp.listen", anywhere)
-		address := col.listening(t)
+		address := col.listening(t, "otlp")
 
 		// The redirect is the store's answer, and the sender hears it as
 		// it hears any other.
@@ -1622,7 +1644,7 @@ func TestARequestInFlightOutlivesTheStop(t *testing.T) {
 		w.WriteHeader(http.StatusNoContent)
 	})
 	col := start(t, "--enable", "otlp", "--metrics-url", st.URL, "--otlp.listen", anywhere)
-	address := col.listening(t)
+	address := col.listening(t, "otlp")
 
 	// The port is open.
 	if said := post(
