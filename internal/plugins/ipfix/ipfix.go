@@ -72,6 +72,10 @@ func (p *Plugin) Run(ctx context.Context, out plugin.Output) error {
 		return fmt.Errorf("--ipfix.listen: %w", err)
 	}
 
+	// Said once the port is held: asked for port 0, it is the system that
+	// picked it, and this line is where it is told.
+	slog.InfoContext(ctx, "listening", "plugin", name, "address", conn.LocalAddr().String())
+
 	// Closing the socket is what ends a read that waits.
 	stop := context.AfterFunc(ctx, func() { _ = conn.Close() })
 	defer stop()

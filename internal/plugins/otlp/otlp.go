@@ -81,6 +81,10 @@ func (p *Plugin) Run(ctx context.Context, out plugin.Output) error {
 		return fmt.Errorf("--otlp.listen: %w", err)
 	}
 
+	// Said once the port is held: asked for port 0, it is the system that
+	// picked it, and this line is where it is told.
+	slog.InfoContext(ctx, "listening", "plugin", name, "address", listener.Addr().String())
+
 	mux := http.NewServeMux()
 	mux.Handle("/v1/metrics", pass(out.MetricsRelay))
 	mux.Handle("/v1/logs", pass(out.LogsRelay))
