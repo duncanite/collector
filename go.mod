@@ -7,7 +7,7 @@ require (
 	github.com/duncanite/go-unifi v0.1.1-0.20261225061309-7aa85f0d0248
 	github.com/mycophonic/primordium v0.15.2-0.20261225155350-b32deed99ca6
 	go.farcloser.world/xhttp v0.1.0
-	go.farcloser.world/xos v1.0.0-rc.2
+	go.farcloser.world/xos v1.0.0-rc.3
 )
 
 require (
