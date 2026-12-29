@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/duncanite/go-arris v0.0.0-20261229093344-c94faba7259c
-	github.com/duncanite/go-unifi v0.1.1-0.20261227232701-d62d09704bfd
+	github.com/duncanite/go-unifi v0.1.1-0.20261229102631-9d6b04df3be8
 	github.com/mycophonic/primordium v0.15.2-0.20261227213340-79f4600067f9
 	go.farcloser.world/xhttp v0.2.0
 	go.farcloser.world/xos v1.0.0-rc.3
